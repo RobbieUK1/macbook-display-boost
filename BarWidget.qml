@@ -9,15 +9,15 @@ import qs.Commons as Commons
 //   left click   open the panel
 //   right click  switch the saturation boost on or off
 //   scroll       change the saturation
-// saturation.sh does the work, so the widgets on several bars stay in step
+// display-boost.sh does the work, so the widgets on several bars stay in step
 // through its state file.
 Panel {
   id: root
-  moduleName: "io.github.robbieuk1.macbook-saturation-control"
-  ipcTarget: "io.github.robbieuk1.macbook-saturation-control"
+  moduleName: "io.github.robbieuk1.macbook-display-boost"
+  ipcTarget: "io.github.robbieuk1.macbook-display-boost"
 
   readonly property string helper: decodeURIComponent(
-    String(Qt.resolvedUrl("saturation.sh")).replace(/^file:\/\//, ""))
+    String(Qt.resolvedUrl("display-boost.sh")).replace(/^file:\/\//, ""))
 
   readonly property int minimum: 25
   readonly property int maximum: 100
@@ -128,7 +128,7 @@ Panel {
   // Changes made from the bar on another screen.
   FileView {
     path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state")
-      + "/macbook-saturation-control/state.json"
+      + "/macbook-display-boost/state.json"
     watchChanges: true
     printErrors: false
     onFileChanged: { reload(); if (!root.busy) root.refresh() }

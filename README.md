@@ -1,14 +1,14 @@
-# MacBook Saturation control
+# MacBook Display Boost
 
-## ⬇️ Install MacBook Saturation control — version 1.1.0
+## ⬇️ Install MacBook Display Boost — version 1.2.0
 
 ```bash
-omarchy plugin add https://github.com/RobbieUK1/macbook-saturation-control.git --enable
+omarchy plugin add https://github.com/RobbieUK1/macbook-display-boost.git --enable
 ```
 
 ![The panel, with an on/off switch and the saturation and brightness sliders](preview.png)
 
-Richer colour for a laptop's built-in screen on Omarchy, with saturation and brightness sliders in the bar. Made for MacBooks, whose screens can look dull next to macOS or a vivid external monitor.
+I made this because I found my Mac's panel less pleasing in Omarchy than it was in macOS. MacBook Display Boost makes it look better, with richer colour, deeper shadows, and sliders for saturation and brightness in the bar.
 
 ## Use
 
@@ -26,7 +26,7 @@ Saturation runs from +25% to +100%. Shadows deepen along with it up to +65%, and
 - It does not work while the built-in screen is in HDR mode.
 - Hyprland has one screen shader slot. If you already use a screen shader, this replaces it while switched on and puts it back when switched off.
 - The effect is drawn on the GPU for every frame. Its effect on battery life has not been measured.
-- Your Hyprland config is not edited. The setting is kept in `~/.local/state/macbook-saturation-control/` and applied again at login and after a theme switch.
+- Your Hyprland config is not edited. The setting is kept in `~/.local/state/macbook-display-boost/` and applied again at login and after a theme switch.
 
 ## Requirements
 
@@ -40,15 +40,15 @@ It needs no administrator rights and makes no network connections.
 ## Update
 
 ```bash
-omarchy plugin update io.github.robbieuk1.macbook-saturation-control
+omarchy plugin update io.github.robbieuk1.macbook-display-boost
 ```
 
 ## Remove
 
 ```bash
-~/.config/omarchy/plugins/io.github.robbieuk1.macbook-saturation-control/saturation.sh off
-omarchy plugin remove io.github.robbieuk1.macbook-saturation-control
-rm -rf ~/.local/state/macbook-saturation-control
+~/.config/omarchy/plugins/io.github.robbieuk1.macbook-display-boost/display-boost.sh off
+omarchy plugin remove io.github.robbieuk1.macbook-display-boost
+rm -rf ~/.local/state/macbook-display-boost
 ```
 
 The first command puts the screen's normal colours back, and the last deletes the saved setting. Brightness stays where you left it.

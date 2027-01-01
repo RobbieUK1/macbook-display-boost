@@ -9,7 +9,7 @@ Item {
   id: root
 
   readonly property string helper: decodeURIComponent(
-    String(Qt.resolvedUrl("saturation.sh")).replace(/^file:\/\//, ""))
+    String(Qt.resolvedUrl("display-boost.sh")).replace(/^file:\/\//, ""))
   property bool again: false
 
   function reapply() {

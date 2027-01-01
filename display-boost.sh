@@ -1,27 +1,27 @@
 #!/bin/bash
-# Does the work for MacBook Saturation control; the widget and service call it.
+# Does the work for MacBook Display Boost; the widget and service call it.
 #
-#   saturation.sh status          print the current state as JSON
-#   saturation.sh set <25-100>    save this saturation boost, switch on, apply
-#   saturation.sh on | off | toggle
-#   saturation.sh reapply         apply the saved state again (after a reload)
-#   saturation.sh brightness <1-100>
+#   display-boost.sh status          print the current state as JSON
+#   display-boost.sh set <25-100>    save this saturation boost, switch on, apply
+#   display-boost.sh on | off | toggle
+#   display-boost.sh reapply         apply the saved state again (after a reload)
+#   display-boost.sh brightness <1-100>
 #
 # Hyprland has one screen shader slot for all screens, so the shader itself
 # checks which screen it is drawing. Nothing in the Hyprland config is edited.
 set -uo pipefail
 
 here=$(dirname "$(realpath "$0")")
-state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/macbook-saturation-control"
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/macbook-display-boost"
 state_file="$state_dir/state.json"
 default_boost=60
 
-fail() { echo "macbook-saturation-control: $*" >&2; exit 1; }
+fail() { echo "macbook-display-boost: $*" >&2; exit 1; }
 
 # The session's own private folder. A shared one such as /tmp would let another
 # user swap the shader.
 [[ -n ${XDG_RUNTIME_DIR:-} && -O $XDG_RUNTIME_DIR ]] || fail "XDG_RUNTIME_DIR is not set"
-run_dir="$XDG_RUNTIME_DIR/macbook-saturation-control"
+run_dir="$XDG_RUNTIME_DIR/macbook-display-boost"
 mkdir -p "$state_dir" "$run_dir" || fail "cannot create $state_dir"
 
 # One change at a time: bars on several screens and the service share this.

@@ -1,5 +1,5 @@
 #version 300 es
-// Written by MacBook Saturation control. Changes one screen only.
+// Written by MacBook Display Boost. Changes one screen only.
 precision highp float;
 precision highp int;
 in vec2 v_texcoord;
