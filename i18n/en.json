@@ -1,0 +1,14 @@
+{
+  "title": "MacBook Saturation control",
+  "on": "On",
+  "off": "Off",
+  "unavailable.noscreen": "Built-in screen is off",
+  "unavailable.hdr": "Not available in HDR mode",
+  "saturation": "Saturation",
+  "brightness": "Brightness",
+  "saturation.value": "+%1%",
+  "brightness.value": "%1%",
+  "error": "Could not change the screen. Check that Hyprland and brightnessctl are working.",
+  "tooltip.on": "Saturation +%1%\nClick for sliders, right-click to switch off",
+  "tooltip.off": "Saturation boost is off\nClick for sliders, right-click to switch on"
+}
